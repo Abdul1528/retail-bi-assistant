@@ -21,6 +21,7 @@ METRICS = {
 }
 PHRASES = {
     "net sales": "net sales", "net revenue": "net sales", "sales after cancellations": "net sales",
+    "what revenue remained after cancellations": "net sales",
     "gross sales": "gross sales", "gross revenue": "gross sales", "sales before cancellations": "gross sales",
     "orders": "orders", "order count": "orders", "number of orders": "orders", "invoices": "orders",
     "cancellation value": "cancellation value", "value of cancelled orders": "cancellation value",
@@ -103,6 +104,8 @@ def parse(question):
             raise ValueError(HELP)
         phrase = match[2]
         group = match[3] or ("month" if match[1] == "monthly" else "total")
+    if phrase == "what is the value of cancelled orders":
+        phrase = "value of cancelled orders"
     metric = PHRASES.get(phrase)
     if metric is None:
         # Only short, unfiltered paraphrases can reach the model fallback.
