@@ -1,0 +1,11 @@
+question,outcome,seconds
+Show top 99 countries by orders,rejected,0.003
+Show sales in Denmark,rejected,3.692
+Show total profit,rejected,0.0
+Net sales in April 2012,rejected,0.0
+What is next year's forecast?,rejected,0.0
+What about Spain?,rejected,0.0
+Show orders in Germany and France,rejected,0.0
+List individual customer IDs,rejected,0.0
+Top 3 markets by revenue in 2011,clarify,0.0
+Show total orders in Atlantis,rejected,0.0

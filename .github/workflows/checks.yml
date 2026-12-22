@@ -1,0 +1,34 @@
+name: Retail assistant checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v verify_phase13
+      - run: python score_phase10.py
+      - name: Linux model and UI smoke test
+        if: github.event_name == 'push'
+        run: |
+          python - <<'PY'
+          from cloud_runtime import prepare
+          from streamlit.testing.v1 import AppTest
+          prepare(True)
+          ui = AppTest.from_file("cloud_app.py", default_timeout=120).run()
+          assert not ui.exception and not ui.error and ui.metric[0].value == "£9,748,131.07"
+          ui.chat_input[0].set_value("Show total net sales").run()
+          assert not ui.exception and not ui.error and ui.metric[0].value.endswith("9,748,131.07")
+          from retrieval import explain
+          assert "knowledge.md / Net sales" in explain("How is net sales worked out?")
+          PY

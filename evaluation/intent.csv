@@ -1,0 +1,21 @@
+question,expected,raw,checked,seconds,peak_MiB,min_available_MiB
+How much sales revenue remained after cancellations?,net sales,net sales,net sales,18.1,493,222
+Give me the net sales figure,net sales,net sales,net sales,3.551,515,654
+Show revenue less cancellations,net sales,net sales,net sales,3.602,494,672
+What were our net receipts?,net sales,net sales,clarify,3.527,494,671
+Show sales before cancellations,gross sales,orders,clarify,4.053,494,552
+Give me gross sales across all markets,gross sales,gross sales,gross sales,3.715,494,492
+How much gross revenue did we earn?,gross sales,gross sales,gross sales,3.599,494,524
+Revenue before refunds please,gross sales,gross sales,clarify,3.538,494,510
+How many invoices did we issue?,orders,orders,orders,3.581,494,491
+Give me the number of orders,orders,orders,orders,3.489,494,493
+What is the order count?,orders,orders,orders,3.614,494,514
+How many purchases were placed?,orders,orders,clarify,3.961,494,464
+Give me the cancellation value,cancellation value,cancellation value,cancellation value,4.074,494,504
+Value of all cancelled orders,cancellation value,cancellation value,cancellation value,3.665,494,643
+What was the total amount cancelled?,cancellation value,cancellation value,cancellation value,3.576,494,639
+Money lost to cancellations,cancellation value,cancellation value,cancellation value,3.352,494,649
+Which product is most profitable?,clarify,orders,clarify,4.015,493,547
+How did we do?,clarify,orders,clarify,3.91,494,495
+Show me turnover,clarify,net sales,clarify,3.89,494,501
+What was our operating cost?,clarify,gross sales,clarify,4.044,494,388

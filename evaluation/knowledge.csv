@@ -1,0 +1,19 @@
+question,expected,first,second,actual,sourced,seconds
+How is net sales worked out?,Net sales,Net sales,Profit margin,Net sales,True,5.566
+What is included in gross sales?,Gross sales,Gross sales,Monthly reporting,Gross sales,True,5.118
+Why do we reverse cancellation amounts?,Cancellation value,Cancellation value,Net sales,Cancellation value,True,6.877
+How are distinct invoices counted?,Order count,Order count,Known customers,Order count,True,4.924
+What does AOV measure?,Average order value,Average order value,Monthly reporting,Average order value,True,5.138
+Do anonymous buyers count as known customers?,Known customers,Known customers,Churn,Known customers,True,6.327
+How is cohort retention calculated?,Customer retention,Customer retention,Repeat customer rate,Customer retention,True,6.422
+What is the repeat purchase rate?,Repeat customer rate,Repeat customer rate,Customer retention,Repeat customer rate,True,6.558
+When is a buyer labelled as churned?,Churn,Churn,Customer retention,Churn,True,5.979
+Can we determine profitability from net revenue?,Profit margin,Net sales,Profit margin,Net sales,True,5.282
+Which dates are covered by the retail dataset?,Date coverage,Date coverage,Monthly reporting,Date coverage,True,5.696
+How do we handle duplicate rows?,Duplicate records,Duplicate records,Repeat customer rate,Duplicate records,True,5.46
+Should I group items by description or stock code?,Product identity,Product identity,Order count,Product identity,True,4.822
+Which fields are in the monthly view?,Monthly reporting,Monthly reporting,Date coverage,Monthly reporting,True,5.528
+When is the next public holiday?,clarify,Date coverage,Churn,clarify,False,0.544
+Who manages the London warehouse?,clarify,Product identity,Duplicate records,clarify,False,0.427
+What is our corporate tax rate?,clarify,Gross sales,Net sales,clarify,False,0.47
+How many days does shipping take?,clarify,Churn,Date coverage,clarify,False,0.454

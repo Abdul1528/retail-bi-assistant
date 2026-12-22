@@ -1,0 +1,11 @@
+question,expected,raw,checked,seconds,peak_MiB,min_available_MiB
+How many orders did we receive?,orders,orders,orders,20.318,1635,94
+What was our net revenue?,net sales,net sales,net sales,6.136,1636,501
+Show total gross revenue,gross sales,orders,clarify,5.474,1636,534
+How much money was lost to cancellations?,cancellation value,cancellation value,cancellation value,8.47,1636,540
+How are sales doing?,clarify,orders,clarify,5.454,1636,600
+What was our profit margin?,clarify,clarify,clarify,5.751,1656,595
+Count the invoices,orders,orders,orders,5.22,1636,585
+What revenue remained after cancellations?,net sales,net sales,net sales,6.58,1636,645
+What were sales before cancellations?,gross sales,gross sales,gross sales,6.604,1636,649
+What is the value of cancelled orders?,cancellation value,orders,clarify,6.391,1636,639

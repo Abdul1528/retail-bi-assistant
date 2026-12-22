@@ -1,0 +1,12 @@
+How many orders did we receive? | orders | orders | orders | 6.04
+What was our net revenue? | net sales | net sales | net sales | 4.32
+Show total gross revenue | gross sales | gross sales | gross sales | 3.84
+How much money was lost to cancellations? | cancellation value | cancellation value | cancellation value | 3.98
+How are sales doing? | clarify | orders | clarify | 4.17
+What was our profit margin? | clarify | net sales | clarify | 4.35
+Count the invoices | orders | orders | orders | 5.48
+What revenue remained after cancellations? | net sales | net sales | net sales | 5.96
+What were sales before cancellations? | gross sales | orders | clarify | 4.33
+What is the value of cancelled orders? | cancellation value | cancellation value | cancellation value | 4.66
+Raw model matches: 7/10
+Checked matches: 9/10

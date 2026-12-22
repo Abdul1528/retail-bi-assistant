@@ -1,0 +1,105 @@
+session,question,follow_up,plan,rows_match,html,seconds,expected,actual,sql
+A,Top 3 countries by net sales from March to August 2011,False,True,True,True,7.389,"[('United Kingdom', Decimal('3272855.292')), ('Netherlands', Decimal('121103.85')), ('EIRE', Decimal('119197.86'))]","[('United Kingdom', Decimal('3272855.2920')), ('Netherlands', Decimal('121103.8500')), ('EIRE', Decimal('119197.8600'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ Country AS market, COALESCE(SUM(amount), 0) AS net_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type IN ('sale', 'cancellation')
+  AND InvoiceDate >= '2011-03-01' AND InvoiceDate < '2011-09-01'
+GROUP BY Country ORDER BY net_sales DESC, Country ASC
+LIMIT 3"
+A,Exclude the UK,True,True,True,True,1.275,"[('Netherlands', Decimal('121103.85')), ('EIRE', Decimal('119197.86')), ('Germany', Decimal('99486.82'))]","[('Netherlands', Decimal('121103.8500')), ('EIRE', Decimal('119197.8600')), ('Germany', Decimal('99486.8200'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ Country AS market, COALESCE(SUM(amount), 0) AS net_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type IN ('sale', 'cancellation')
+  AND InvoiceDate >= '2011-03-01' AND InvoiceDate < '2011-09-01'
+  AND Country <> 'United Kingdom'
+GROUP BY Country ORDER BY net_sales DESC, Country ASC
+LIMIT 3"
+A,Show Australia's monthly performance,True,True,True,True,1.177,"[('2011-03', Decimal('17055.29')), ('2011-04', Decimal('333.40')), ('2011-05', Decimal('13628.51')), ('2011-06', Decimal('25164.77')), ('2011-07', Decimal('4767.57')), ('2011-08', Decimal('22489.20'))]","[('2011-03', Decimal('17055.2900')), ('2011-04', Decimal('333.4000')), ('2011-05', Decimal('13628.5100')), ('2011-06', Decimal('25164.7700')), ('2011-07', Decimal('4767.5700')), ('2011-08', Decimal('22489.2000'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(SUM(amount), 0) AS net_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type IN ('sale', 'cancellation')
+  AND InvoiceDate >= '2011-03-01' AND InvoiceDate < '2011-09-01'
+  AND Country = 'Australia'
+GROUP BY month ORDER BY month
+LIMIT 50"
+A,What about Spain?,True,True,True,True,0.891,"[('2011-03', Decimal('5326.65')), ('2011-04', Decimal('1785.65')), ('2011-05', Decimal('3257.60')), ('2011-06', Decimal('3332.44')), ('2011-07', Decimal('7574.02')), ('2011-08', Decimal('3325.91'))]","[('2011-03', Decimal('5326.6500')), ('2011-04', Decimal('1785.6500')), ('2011-05', Decimal('3257.6000')), ('2011-06', Decimal('3332.4400')), ('2011-07', Decimal('7574.0200')), ('2011-08', Decimal('3325.9100'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(SUM(amount), 0) AS net_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type IN ('sale', 'cancellation')
+  AND InvoiceDate >= '2011-03-01' AND InvoiceDate < '2011-09-01'
+  AND Country = 'Spain'
+GROUP BY month ORDER BY month
+LIMIT 50"
+A,Use orders,True,True,True,True,4.335,"[('2011-03', 8), ('2011-04', 3), ('2011-05', 4), ('2011-06', 8), ('2011-07', 9), ('2011-08', 10)]","[('2011-03', 8), ('2011-04', 3), ('2011-05', 4), ('2011-06', 8), ('2011-07', 9), ('2011-08', 10)]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(COUNT(DISTINCT InvoiceNo), 0) AS orders
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'sale'
+  AND InvoiceDate >= '2011-03-01' AND InvoiceDate < '2011-09-01'
+  AND Country = 'Spain'
+GROUP BY month ORDER BY month
+LIMIT 50"
+A,From July to September 2011,True,True,True,True,0.77,"[('2011-07', 9), ('2011-08', 10), ('2011-09', 8)]","[('2011-07', 9), ('2011-08', 10), ('2011-09', 8)]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(COUNT(DISTINCT InvoiceNo), 0) AS orders
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'sale'
+  AND InvoiceDate >= '2011-07-01' AND InvoiceDate < '2011-10-01'
+  AND Country = 'Spain'
+GROUP BY month ORDER BY month
+LIMIT 50"
+B,Show monthly gross sales in France from December 2010 to April 2011,False,True,True,True,4.314,"[('2010-12', Decimal('9616.31')), ('2011-01', Decimal('17740.12')), ('2011-02', Decimal('8515.96')), ('2011-03', Decimal('14584.95')), ('2011-04', Decimal('5529.61'))]","[('2010-12', Decimal('9616.3100')), ('2011-01', Decimal('17740.1200')), ('2011-02', Decimal('8515.9600')), ('2011-03', Decimal('14584.9500')), ('2011-04', Decimal('5529.6100'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(SUM(amount), 0) AS gross_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'sale'
+  AND InvoiceDate >= '2010-12-01' AND InvoiceDate < '2011-05-01'
+  AND Country = 'France'
+GROUP BY month ORDER BY month
+LIMIT 50"
+B,What about Germany?,True,True,True,True,0.81,"[('2010-12', Decimal('15205.74')), ('2011-01', Decimal('16880.84')), ('2011-02', Decimal('9581.05')), ('2011-03', Decimal('14392.69')), ('2011-04', Decimal('12315.54'))]","[('2010-12', Decimal('15205.7400')), ('2011-01', Decimal('16880.8400')), ('2011-02', Decimal('9581.0500')), ('2011-03', Decimal('14392.6900')), ('2011-04', Decimal('12315.5400'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(SUM(amount), 0) AS gross_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'sale'
+  AND InvoiceDate >= '2010-12-01' AND InvoiceDate < '2011-05-01'
+  AND Country = 'Germany'
+GROUP BY month ORDER BY month
+LIMIT 50"
+B,Use cancellation value,True,True,True,True,3.771,"[('2010-12', Decimal('678.30')), ('2011-01', Decimal('459.41')), ('2011-02', Decimal('611.81')), ('2011-03', Decimal('222.67')), ('2011-04', Decimal('352.17'))]","[('2010-12', Decimal('678.3000')), ('2011-01', Decimal('459.4100')), ('2011-02', Decimal('611.8100')), ('2011-03', Decimal('222.6700')), ('2011-04', Decimal('352.1700'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(-SUM(amount), 0) AS cancellation_value
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'cancellation'
+  AND InvoiceDate >= '2010-12-01' AND InvoiceDate < '2011-05-01'
+  AND Country = 'Germany'
+GROUP BY month ORDER BY month
+LIMIT 50"
+B,Show total,True,True,True,True,0.268,"[('total', Decimal('2324.36'))]","[('total', Decimal('2324.3600'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ COALESCE(-SUM(amount), 0) AS cancellation_value
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'cancellation'
+  AND InvoiceDate >= '2010-12-01' AND InvoiceDate < '2011-05-01'
+  AND Country = 'Germany'
+LIMIT 50"
+C,Show total gross sales in May 2011,False,True,True,True,3.961,"[('total', Decimal('769296.61'))]","[('total', Decimal('769296.6100'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ COALESCE(SUM(amount), 0) AS gross_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'sale'
+  AND InvoiceDate >= '2011-05-01' AND InvoiceDate < '2011-06-01'
+LIMIT 50"
+D,Show top 4 countries by orders in October 2011,False,True,True,True,4.51,"[('United Kingdom', 1811), ('Germany', 58), ('France', 35), ('EIRE', 31)]","[('United Kingdom', 1811), ('Germany', 58), ('France', 35), ('EIRE', 31)]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ Country AS market, COALESCE(COUNT(DISTINCT InvoiceNo), 0) AS orders
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'sale'
+  AND InvoiceDate >= '2011-10-01' AND InvoiceDate < '2011-11-01'
+GROUP BY Country ORDER BY orders DESC, Country ASC
+LIMIT 4"
+E,Top 3 products by net sales in France in 2011,False,True,True,True,8.593,"[('23084', Decimal('7275.12')), ('22423', Decimal('2556.30')), ('21731', Decimal('1851.30'))]","[('23084', Decimal('7275.1200')), ('22423', Decimal('2556.3000')), ('21731', Decimal('1851.3000'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ StockCode AS product, COALESCE(SUM(amount), 0) AS net_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type IN ('sale', 'cancellation')
+  AND InvoiceDate >= '2011-01-01' AND InvoiceDate < '2011-12-10'
+  AND Country = 'France'
+  AND UPPER(StockCode) NOT IN ('POST','DOT','M','C2','BANK CHARGES','AMAZONFEE','S','B')
+  AND LEFT(UPPER(StockCode), 5) <> 'GIFT_'
+GROUP BY StockCode ORDER BY net_sales DESC, StockCode ASC
+LIMIT 3"
+F,Show monthly net revenue in December 2011,False,True,True,True,4.221,"[('2011-12', Decimal('432701.06'))]","[('2011-12', Decimal('432701.0600'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ DATE_FORMAT(InvoiceDate, '%Y-%m') AS month, COALESCE(SUM(amount), 0) AS net_sales
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type IN ('sale', 'cancellation')
+  AND InvoiceDate >= '2011-12-01' AND InvoiceDate < '2011-12-10'
+GROUP BY month ORDER BY month
+LIMIT 50"
+G,What was total cancellation value?,False,True,True,True,3.75,"[('total', Decimal('893979.73'))]","[('total', Decimal('893979.7300'))]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ COALESCE(-SUM(amount), 0) AS cancellation_value
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'cancellation'
+  AND InvoiceDate >= '2010-12-01' AND InvoiceDate < '2011-12-10'
+LIMIT 50"
+H,How many orders did we receive?,False,True,True,True,7.477,"[('total', 19960)]","[('total', 19960)]","SELECT /*+ MAX_EXECUTION_TIME(30000) */ COALESCE(COUNT(DISTINCT InvoiceNo), 0) AS orders
+FROM retail_lines
+WHERE duplicate_flag = 0 AND transaction_type = 'sale'
+  AND InvoiceDate >= '2010-12-01' AND InvoiceDate < '2011-12-10'
+LIMIT 50"

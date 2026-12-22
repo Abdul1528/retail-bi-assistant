@@ -1,0 +1,50 @@
+Tables_in_retail_sales_analytics	Table_type
+retail_lines	BASE TABLE
+v_cancellations	VIEW
+v_monthly	VIEW
+v_sales	VIEW
+Field	Type	Null	Key	Default	Extra
+line_id	bigint	NO	PRI	NULL	
+InvoiceNo	varchar(32)	YES		NULL	
+StockCode	varchar(32)	YES	MUL	NULL	
+Description	varchar(255)	YES		NULL	
+Quantity	int	YES		NULL	
+InvoiceDate	datetime	YES		NULL	
+UnitPrice	decimal(18,6)	YES		NULL	
+CustomerID	varchar(20)	YES	MUL	NULL	
+Country	varchar(100)	YES		NULL	
+duplicate_flag	tinyint(1)	NO		NULL	
+amount	decimal(20,4)	YES		NULL	
+transaction_type	varchar(32)	NO	MUL	NULL	
+source_lines	first_record	last_record	countries	missing_customer	missing_description
+541909	2010-12-01 08:26:00	2011-12-09 12:50:00	38	135080	1454
+transaction_type	duplicate_flag	line_count
+cancellation	0	9251
+cancellation	1	37
+nonpositive_price	0	2512
+nonpositive_price	1	5
+sale	0	524878
+sale	1	5226
+sale_lines	orders	known_buyers	units	gross_sales	anonymous_sales	average_order_value
+524878	19960	4338	5572420	10642110.8040	1754901.9100	533.17
+sales_month	gross_sales	cancellation_value	net_sales	orders
+2010-12	821452.7300	74729.1200	746723.6100	1559
+2011-01	689811.6100	131363.0500	558448.5600	1086
+2011-02	522545.5600	25519.1500	497026.4100	1100
+2011-03	716215.2600	34201.2800	682013.9800	1454
+2011-04	536968.4910	44600.6500	492367.8410	1246
+2011-05	769296.6100	47202.5100	722094.1000	1681
+2011-06	760547.0100	70569.7800	689977.2300	1533
+2011-07	718076.1210	37919.1300	680156.9910	1475
+2011-08	757841.3800	54330.8000	703510.5800	1361
+2011-09	1056435.1920	38838.5100	1017596.6820	1837
+2011-10	1151263.7300	81895.5000	1069368.2300	2040
+2011-11	1503866.7800	47720.9800	1456145.8000	2769
+2011-12	637790.3300	205089.2700	432701.0600	819
+gross_sales	cancellations	net_sales
+10642110.8040	893979.7300	9748131.0740
+net_from_lines
+9748131.0740
+sales_month	gross_sales	cancellations	net_sales	orders
+2011-10	31628.4200	1024.1500	30604.2700	58
+2011-11	27967.6800	1980.6700	25987.0100	68
