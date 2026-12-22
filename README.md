@@ -2,7 +2,7 @@
 
 **Explore retail sales in plain English, inspect the SQL and check the business definitions behind each metric.**
 
-[Case study](phase12.md) · [Evaluation](phase10.md) · [Cloud architecture](phase13.md) · [FastAPI](phase11.md)
+[**Open the live Streamlit app**](https://cloudapppy-9wsqdutbrmv6gdzujtevjj.streamlit.app/) · [Case study](phase12.md) · [Evaluation](phase10.md) · [Cloud architecture](phase13.md) · [FastAPI](phase11.md)
 
 A sales manager can ask for monthly net sales in Germany, switch to France in a follow-up and download the result. The assistant uses **Qwen 2.5 0.5B Instruct** for short language decisions. Python validates report plans and SQL calculates the figures.
 

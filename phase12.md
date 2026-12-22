@@ -1,6 +1,6 @@
 # Phase 12 | Retail BI portfolio
 
-[Open the interactive case study](portfolio.html) in a browser. The saved report works offline without Python or a database. The underlying assistant runs locally on the configured Windows laptop.
+[Try the live Retail BI Assistant](https://cloudapppy-9wsqdutbrmv6gdzujtevjj.streamlit.app/) · [Open the interactive case study](portfolio.html) in a browser. The saved report works offline without Python or a database. The underlying assistant runs locally on the configured Windows laptop.
 
 ## Business question
 
